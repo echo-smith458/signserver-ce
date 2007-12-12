@@ -18,7 +18,7 @@ import java.util.Collection;
 
 import org.apache.log4j.Logger;
 import org.signserver.common.GlobalConfiguration;
-import org.signserver.common.ISignerCertReqData;
+import org.signserver.common.ICertReqData;
 import org.signserver.common.ISignerCertReqInfo;
 import org.signserver.common.MailSignerConfig;
 import org.signserver.common.MailSignerStatus;
@@ -43,7 +43,7 @@ import org.signserver.server.cryptotokens.ICryptoToken;
  * 
  * @author Philip Vendil 23 sep 2007
  *
- * @version $Id: BaseMailSigner.java,v 1.2 2007-11-27 06:05:07 herrvendil Exp $
+ * @version $Id: BaseMailSigner.java,v 1.3 2007-12-12 14:00:08 herrvendil Exp $
  */
 public abstract class BaseMailSigner  implements IMailSigner {
 	
@@ -94,7 +94,7 @@ public abstract class BaseMailSigner  implements IMailSigner {
 
 	
 	/**
-	 * @see org.signserver.server.signers.ISigner#getStatus()
+	 * @see org.signserver.server.signers.IProcessable#getStatus()
 	 */
 	public WorkerStatus getStatus() {
 		MailSignerStatus retval = null;
@@ -105,9 +105,9 @@ public abstract class BaseMailSigner  implements IMailSigner {
         	if(getCryptoToken() != null){
         		signTokenStatus = getCryptoToken().getCryptoTokenStatus();
         	}
-			  retval = new MailSignerStatus(signTokenStatus, new MailSignerConfig( config), getSigningCertificate());
+			  retval = new MailSignerStatus(workerId,signTokenStatus, new MailSignerConfig( config), getSigningCertificate());
 		} catch (CryptoTokenOfflineException e) {
-			retval = new MailSignerStatus(getCryptoToken().getCryptoTokenStatus(), new MailSignerConfig( config), null);
+			retval = new MailSignerStatus(workerId,getCryptoToken().getCryptoTokenStatus(), new MailSignerConfig( config), null);
 		}
 		
 		return retval;
@@ -179,7 +179,7 @@ public abstract class BaseMailSigner  implements IMailSigner {
 	 * Method sending the request info to the signtoken
 	 * @return the request or null if method isn't supported by signertoken.
 	 */
-	public ISignerCertReqData genCertificateRequest(ISignerCertReqInfo info) throws CryptoTokenOfflineException {
+	public ICertReqData genCertificateRequest(ISignerCertReqInfo info) throws CryptoTokenOfflineException {
 		return getCryptoToken().genCertificateRequest(info);
 		 
 	}
