@@ -9,7 +9,7 @@ ant
 ant pkgdist
 
 cd src/install/bitrock
-builder build signservermgmt-unix.xml linux
 builder build signservernode-unix.xml linux
-builder build signservernode-windows.xml windows 
+builder build signservermgmt-unix.xml linux
 builder build signservernode-windows.xml windows
+builder build signservermgmt-windows.xml windows
