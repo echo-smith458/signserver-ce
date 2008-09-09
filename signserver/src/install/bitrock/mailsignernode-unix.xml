@@ -117,6 +117,30 @@
                     <text>mailsigner.smtpauth</text>
                   </fileContentTest>
                 </ruleList>
+              </propertiesFileGet>
+              <propertiesFileGet>
+                <file>/etc/mailsigner/mailsigner.conf</file>
+                <variable>gatewayhost</variable>
+                <key>mailsigner.gatewayhost</key>
+                <ruleList>
+                  <fileContentTest>
+                    <path>/etc/mailsigner/mailsigner.conf</path>
+                    <logic>contains</logic>
+                    <text>mailsigner.gatewayhost</text>
+                  </fileContentTest>
+                </ruleList>
+              </propertiesFileGet>
+              <propertiesFileGet>
+                <file>/etc/mailsigner/mailsigner.conf</file>
+                <variable>gatewayport</variable>
+                <key>mailsigner.gatewayport</key>
+                <ruleList>
+                  <fileContentTest>
+                    <path>/etc/mailsigner/mailsigner.conf</path>
+                    <logic>contains</logic>
+                    <text>mailsigner.gatewayport</text>
+                  </fileContentTest>
+                </ruleList>
               </propertiesFileGet>  
               <propertiesFileGet>
                 <file>/etc/mailsigner/mailsigner.conf</file>
@@ -224,6 +248,54 @@
                       <value>${smtpauth}</value>
                     </substitution>
                   </substitutionList>
+                </substitute>
+                <substitute>
+                  <files>${installdir}/james/apps/james/SAR-INF/config.xml</files>
+                  <substitutionList>
+                    <substitution>
+                      <pattern>!--@GATEWAYHOST1@</pattern>
+                      <value>gateway>${gatewayhost}</value>
+                    </substitution>
+                    <substitution>
+                      <pattern>!--@GATEWAYPORT1@</pattern>
+                      <value>gatewayPort>${gatewayport}</value>
+                    </substitution> 
+                    <substitution>
+                      <pattern>@GATEWAYHOST2@--</pattern>
+                      <value>/gateway</value>
+                    </substitution>
+                    <substitution>
+                      <pattern>@GATEWAYPORT2@--</pattern>
+                      <value>/gatewayPort</value>
+                    </substitution>                    
+                  </substitutionList>
+                   <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                   <ruleList>
+                     <ruleGroup>
+                       <ruleEvaluationLogic>and</ruleEvaluationLogic>
+                       <ruleList>
+                          <fileTest>                    
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <condition>exists</condition>
+                          </fileTest>
+                          <fileContentTest>
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <logic>contains</logic>
+                            <text>mailsigner.gatewayhost</text>
+                          </fileContentTest>
+                          <fileContentTest>
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <logic>contains</logic>
+                            <text>mailsigner.gatewayport</text>
+                          </fileContentTest>
+                        </ruleList>
+                     </ruleGroup>
+                     <compareText>
+                      <text>${usegateway}</text>
+                      <logic>equals</logic>
+                      <value>1</value>
+                     </compareText>
+                   </ruleList>
                 </substitute>
                 <substitute>
                   <files>${installdir}/bin/mailsigner_james_init.sh</files>
@@ -363,6 +435,68 @@
                   <key>mailsigner.smtpauth</key>
                   <value>${smtpauth}</value>
                 </propertiesFileSet> 
+                <actionGroup>
+                  <actionList>
+                    <propertiesFileSet>
+                      <file>/etc/mailsigner/mailsigner.conf</file>
+                      <key>mailsigner.gatewayhost</key>
+                      <value>${gatewayhost}</value>
+                    </propertiesFileSet> 
+                  </actionList>
+                  <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                  <ruleList>
+                     <ruleGroup>
+                       <ruleEvaluationLogic>and</ruleEvaluationLogic>
+                       <ruleList>
+                          <fileTest>                    
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <condition>exists</condition>
+                          </fileTest>
+                          <fileContentTest>
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <logic>contains</logic>
+                            <text>gatewayhost</text>
+                          </fileContentTest>
+                        </ruleList>
+                     </ruleGroup>
+                     <compareText>
+                      <text>${usegateway}</text>
+                      <logic>equals</logic>
+                      <value>1</value>
+                     </compareText>
+                   </ruleList>
+                </actionGroup>
+                <actionGroup>
+                  <actionList>
+                    <propertiesFileSet>
+                      <file>/etc/mailsigner/mailsigner.conf</file>
+                      <key>mailsigner.gatewayport</key>
+                      <value>${gatewayport}</value>
+                    </propertiesFileSet> 
+                  </actionList>
+                  <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                  <ruleList>
+                     <ruleGroup>
+                       <ruleEvaluationLogic>and</ruleEvaluationLogic>
+                       <ruleList>
+                          <fileTest>                    
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <condition>exists</condition>
+                          </fileTest>
+                          <fileContentTest>
+                            <path>/etc/mailsigner/mailsigner.conf</path>
+                            <logic>contains</logic>
+                            <text>gatewayport</text>
+                          </fileContentTest>
+                        </ruleList>
+                     </ruleGroup>
+                     <compareText>
+                      <text>${usegateway}</text>
+                      <logic>equals</logic>
+                      <value>1</value>
+                     </compareText>
+                   </ruleList>
+                </actionGroup>
                 <actionGroup>
                   <actionList>
                     <propertiesFileSet>
@@ -755,6 +889,88 @@ Do you want to remove the configuration files in '/etc/mailsigner' ?</text>
                 </fileContentTest>
             </ruleList>
         </choiceParameter>
+        <booleanParameter>
+          <name>usegateway</name>
+          <ask>yes</ask>
+          <default>0</default>
+          <title>Use Forwarding Gateway</title>
+          <explanation>Should emails be forwarded through a gateway SMTP server.</explanation>
+          <cliOptionName>usegateway</cliOptionName>
+          <ruleEvaluationLogic>or</ruleEvaluationLogic>
+          <ruleList>
+               <fileTest>                    
+                 <path>/etc/mailsigner/mailsigner.conf</path>
+                 <condition>not_exists</condition>
+               </fileTest>
+               <fileContentTest>
+                 <path>/etc/mailsigner/mailsigner.conf</path>
+                 <logic>does_not_contain</logic>
+                 <text>mailsigner.gatewayhost</text>
+               </fileContentTest>
+            </ruleList>
+        </booleanParameter>
+       <stringParameter>
+          <name>gatewayhost</name>
+          <default>localhost</default>
+          <description>Hostname of gateway</description>
+          <explanation>Enter the hostname of the gateway SMTP server.</explanation>
+            <allowEmptyValue>0</allowEmptyValue>
+            <ask>yes</ask>
+            <cliOptionName>gatewayhost</cliOptionName>
+            <ruleEvaluationLogic>and</ruleEvaluationLogic>
+            <ruleList>
+              <ruleGroup>
+                <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                <ruleList>
+                   <fileTest>                    
+                     <path>/etc/mailsigner/mailsigner.conf</path>
+                     <condition>not_exists</condition>
+                   </fileTest>
+                   <fileContentTest>
+                      <path>/etc/mailsigner/mailsigner.conf</path>
+                      <logic>does_not_contain</logic>
+                      <text>mailsigner.gatewayhost</text>
+                   </fileContentTest>
+                </ruleList>
+              </ruleGroup>
+               <compareText>
+                    <text>${usegateway}</text>
+                    <logic>equals</logic>
+                    <value>1</value>
+               </compareText>
+            </ruleList>
+        </stringParameter>
+       <stringParameter>
+          <name>gatewayport</name>
+          <default>25</default>
+          <description>Port of gateway</description>
+          <explanation>Enter the port of the gateway SMTP server.</explanation>
+            <allowEmptyValue>0</allowEmptyValue>
+            <ask>yes</ask>
+            <cliOptionName>gatewayport</cliOptionName>
+            <ruleEvaluationLogic>and</ruleEvaluationLogic>
+            <ruleList>
+              <ruleGroup>
+                <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                <ruleList>
+                   <fileTest>                    
+                     <path>/etc/mailsigner/mailsigner.conf</path>
+                     <condition>not_exists</condition>
+                   </fileTest>
+                   <fileContentTest>
+                      <path>/etc/mailsigner/mailsigner.conf</path>
+                      <logic>does_not_contain</logic>
+                      <text>mailsigner.gatewayport</text>
+                   </fileContentTest>
+                </ruleList>
+              </ruleGroup>
+               <compareText>
+                    <text>${usegateway}</text>
+                    <logic>equals</logic>
+                    <value>1</value>
+               </compareText>
+            </ruleList>
+        </stringParameter>
         <booleanParameter>
           <name>usesyslog</name>
           <ask>yes</ask>
