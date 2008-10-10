@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <persistence>
    <persistence-unit name="SignServerJPA">
-      <jta-data-source>java:/SignServerDS</jta-data-source>
+      <jta-data-source>@datasource.jndi-name-prefix@@datasource.jndi-name@</jta-data-source>
       <mapping-file>META-INF/entity-mappings.xml</mapping-file>
        <properties>            
             <property name="hibernate.hbm2ddl.auto" value="update"/>
