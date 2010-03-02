@@ -12,13 +12,19 @@
  *************************************************************************/
 package org.signserver.server;
 
+import java.io.Serializable;
 
-public class UsernamePasswordClientCredential implements IClientCredential {
+
+public class UsernamePasswordClientCredential implements IClientCredential,
+        Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String username;
     private String hashedPassword;
 
-    public UsernamePasswordClientCredential(final String username, final String hashedPassword) {
+    public UsernamePasswordClientCredential(final String username,
+            final String hashedPassword) {
         this.username = username;
         this.hashedPassword = hashedPassword;
     }
