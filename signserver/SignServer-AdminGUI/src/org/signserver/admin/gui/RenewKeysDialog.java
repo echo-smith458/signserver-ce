@@ -400,6 +400,9 @@ public class RenewKeysDialog extends JDialog {
                         SignServerAdminGUIApplication.getWorkerSession()
                                 .reloadConfiguration(signerId);
 
+                        LOG.debug("Configured new key " + newAlias
+                                + " for signer " + signerId);
+
                         workers.remove(worker);
                         data.remove(row);
                         row--;
