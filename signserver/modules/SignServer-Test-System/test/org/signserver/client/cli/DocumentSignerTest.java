@@ -30,7 +30,7 @@ import org.signserver.testutils.TestUtils;
 import org.signserver.testutils.TestingSecurityManager;
 
 /**
- * Tests for the documentsigner command of Client CLI.
+ * Tests for the signdocument command of Client CLI.
  *
  * 
  * @author Markus Kilås
@@ -48,8 +48,6 @@ public class DocumentSignerTest extends TestCase {
     private static IWorkerSession.IRemote workerSession;
     private static String signserverhome;
     private static int moduleVersion;
-
-    private static File keystoreFile;
 	
     @Override
     protected void setUp() throws Exception {
