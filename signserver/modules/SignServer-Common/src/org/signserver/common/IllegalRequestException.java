@@ -10,37 +10,43 @@
  *  See terms of license at gnu.org.                                     *
  *                                                                       *
  *************************************************************************/
-
- 
 package org.signserver.common;
 
 /**
- * Exception thrown if a singing operation is performed but
- * the signing token isn't active. 
+ * Exception thrown to indicate that the request sent by the client was not 
+ * performed successfully.
+ * 
+ * Examples are missing arguments, invalid arguments, syntactically or 
+ * semantically incorrect data supplied.
+ * 
+ * This exception should not be thrown by a worker if there is server-side 
+ * exception unlikely to be caused by the client request. If the error is 
+ * because of bad configuration or errors not related to the client instead a 
+ * SignServerException should be used.
  * 
  * @author Philip Vendil
- * $id$
+ * @author Markus Kilås
+ * @see SignServerException
+ * @version $Id$
  */
-
 public class IllegalRequestException extends Exception {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	public IllegalRequestException(String message) {
-		super(message);
-	}
+    public IllegalRequestException(String message) {
+        super(message);
+    }
 
-        public IllegalRequestException(String message, Throwable cause) {
-		super(message, cause);
-	}
+    public IllegalRequestException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-        public IllegalRequestException(Throwable cause) {
-		super(cause);
-	}
-	
-	public String getMessage() {
-		return super.getMessage();
-	}
+    public IllegalRequestException(Throwable cause) {
+        super(cause);
+    }
 
-
+    @Override
+    public String getMessage() {
+        return super.getMessage();
+    }
 }
