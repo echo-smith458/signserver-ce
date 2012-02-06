@@ -23,6 +23,7 @@ public interface Command {
     String getCommand();
     String getCommandGroup();
     String getDescription();
+    String getUsages();
     
-    int execute(String... args) throws IllegalCommandArgumentsException, CommandFailureException;
+    int execute(String... args) throws IllegalCommandArgumentsException, CommandFailureException, UnexpectedCommandFailureException;
 }
