@@ -137,7 +137,7 @@ public class ArchiveTest extends ModulesTestCase {
         
         assertTrue("same archived data", 
                 Arrays.equals(expectedArchiveData.getData(), 
-                archiveData.getArchiveData().getData()));
+                archiveData.getArchivedBytes()));
     }
     
     private void testNoArchive(final String document) throws Exception {
