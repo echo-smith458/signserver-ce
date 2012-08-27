@@ -56,57 +56,12 @@ public class OldDatabaseArchiverTest extends ArchiveTestCase {
         getWorkerSession().removeWorkerProperty(getSignerIdDummy1(), "ARCHIVERS");
         getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
                 "ARCHIVE", "true");
-        getWorkerSession().removeWorkerProperty(getSignerIdDummy1(), "ARCHIVER0.RESPONSETFORMAT");
         getWorkerSession().reloadConfiguration(getSignerIdDummy1());
         
         ArchiveDataVO archiveData = testArchive("<document id=\"" + random.nextLong() + "\"/>");
-        assertEquals("default type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
+        assertEquals("type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
         
         LOG.debug("<test10archiveTrueDefault");
-    }
-    
-    /**
-     * Tests that archiving when specifying format XML works.
-     * @throws Exception In case of error.
-     */
-    public void test20archiveTrueXML() throws Exception {
-        LOG.debug(">test20archiveTrueXML");
-        
-        getWorkerSession().removeWorkerProperty(getSignerIdDummy1(), "ARCHIVERS");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVE", "true");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVER0.RESPONSEFORMAT", "XML");
-        getWorkerSession().reloadConfiguration(getSignerIdDummy1());
-        
-        
-        ArchiveDataVO archiveData = testArchive("<document id=\"" + random.nextLong() + "\"/>");
-        assertEquals("type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
-        
-        LOG.debug("<test20archiveTrueXML");
-    }
-    
-    /**
-     * TODO: CHeck that this test really checks anything since the last refactoring!
-     * 
-     * Tests that archiving when specifying format BASE64 works.
-     * @throws Exception In case of error.
-     */
-    public void test30archiveTrueBase64() throws Exception {
-        LOG.debug(">test30archiveTrueBase64");
-        
-        getWorkerSession().removeWorkerProperty(getSignerIdDummy1(), "ARCHIVERS");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVE", "true");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVER0.RESPONSEFORMAT", "BASE64");
-        getWorkerSession().reloadConfiguration(getSignerIdDummy1());
-        
-        
-        ArchiveDataVO archiveData = testArchive("<document id=\"" + random.nextLong() + "\"/>");
-        assertEquals("type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
-        
-        LOG.debug("<test30archiveTrueBase64");
     }
     
     /**
@@ -125,31 +80,9 @@ public class OldDatabaseArchiverTest extends ArchiveTestCase {
         
         
         ArchiveDataVO archiveData = testArchive("<document id=\"" + random.nextLong() + "\"/>");
-        assertEquals("default type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
-        
-        LOG.debug("<test40archiversDefault");
-    }
-    
-    /**
-     * Tests that archiving with format Base64 works also when 
-     * archiver is specifying in ARCHIVERS property.
-     * @throws Exception In case of error.
-     */
-    public void test50archiversBase64() throws Exception {
-        LOG.debug(">test50archiversBase64");
-        
-        getWorkerSession().removeWorkerProperty(getSignerIdDummy1(), "ARCHIVE");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVERS", "org.signserver.server.archive.olddbarchiver.OldDatabaseArchiver");
-        getWorkerSession().setWorkerProperty(getSignerIdDummy1(), 
-                "ARCHIVER0.RESPONSEFORMAT", "BASE64");
-        getWorkerSession().reloadConfiguration(getSignerIdDummy1());
-        
-        
-        ArchiveDataVO archiveData = testArchive("<document id=\"" + random.nextLong() + "\"/>");
         assertEquals("type of archive", ArchiveDataVO.TYPE_RESPONSE, archiveData.getType());
         
-        LOG.debug("<test50archiversBase64");
+        LOG.debug("<test40archiversDefault");
     }
  
     /**
