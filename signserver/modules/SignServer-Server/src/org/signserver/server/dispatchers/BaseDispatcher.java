@@ -12,9 +12,11 @@
  *************************************************************************/
 package org.signserver.server.dispatchers;
 
+import org.apache.log4j.Logger;
 import org.signserver.common.DispatcherStatus;
 import org.signserver.common.WorkerStatus;
 import org.signserver.server.BaseProcessable;
+import org.signserver.server.signers.BaseSigner;
 
 /**
  * Base class that all dispatchers can extend to cover basic in common
@@ -23,6 +25,9 @@ import org.signserver.server.BaseProcessable;
  * @version $Id$
  */
 public abstract class BaseDispatcher extends BaseProcessable {
+    /** Logger for this class. */
+    private static final Logger LOG = Logger.getLogger(BaseSigner.class);
+    
     /**
      * @return WorkerStatus
      * @see org.signserver.server.IProcessable#getStatus()
