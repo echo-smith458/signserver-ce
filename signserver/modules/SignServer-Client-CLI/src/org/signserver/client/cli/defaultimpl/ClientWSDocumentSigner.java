@@ -91,6 +91,7 @@ public class ClientWSDocumentSigner extends AbstractDocumentSigner {
             final Metadata pdfPasswordMetadata = new Metadata();
             pdfPasswordMetadata.setName(RequestContext.METADATA_PDFPASSWORD);
             pdfPasswordMetadata.setValue(pdfPassword);
+            metadata.add(pdfPasswordMetadata);
             
             String fileName = (String) requestContext.get(RequestContext.FILENAME);
             // if a file name was specified, pass it in as meta data
