@@ -39,5 +39,5 @@ public interface ISystemLogger {
      */
     void init(Properties props);
 
-    void log(EventType eventType, ModuleType module, String customId, Map<String, String> additionalDetails) throws SystemLoggerException;
+    void log(SignServerEventTypes eventType, SignServerModuleTypes module, String customId, Map<String, String> additionalDetails) throws SystemLoggerException;
 }
