@@ -25,7 +25,7 @@ public class TSAParameters {
     private final String username;
     private final String password;
 
-    public TSAParameters(String url, String username, String password) {
+    public TSAParameters(final String url, final String username, final String password) {
         this.url = url;
         this.username = username;
         this.password = password;
