@@ -56,7 +56,7 @@
                 <table width="100%" border="0" cellspacing="3" cellpadding="3">
                     <tr id="Row2">
                         <td style="width: 50%" valign="top" align="right">
-                            Select XML file to upload and sign
+                            Select XML file to upload for validation
                         </td>
                         <td style="width: 50%" valign="top">
                             <input type="file" name="filerecievefile" />
