@@ -12,6 +12,7 @@
  *************************************************************************/
 package org.signserver.module.xades.signer;
 
+import org.signserver.module.xades.common.MockedCryptoToken;
 import java.security.cert.Certificate;
 import java.util.List;
 import org.signserver.common.CryptoTokenOfflineException;
