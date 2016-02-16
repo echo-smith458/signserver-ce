@@ -46,6 +46,7 @@ import org.signserver.server.IServices;
  * @author Markus Kilås
  * @version $Id$
  */
+@Deprecated
 public interface ICryptoTokenV3 extends ICryptoTokenV2 {
     
     /** Crypto token parameter with value of type Boolean telling if the crypto instance should be cached or not. */
