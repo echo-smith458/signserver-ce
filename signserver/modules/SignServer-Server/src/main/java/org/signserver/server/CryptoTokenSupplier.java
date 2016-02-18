@@ -23,10 +23,11 @@ import org.signserver.server.cryptotokens.ICryptoTokenV4;
  */
 public interface CryptoTokenSupplier {
     /**
+     * @param services implementations to use
      * @return the current crypto token (worker) if configured and available,
      * otherwise null
      * @throws SignServerException in case initialization of the crypto token
      * failed
      */
-    ICryptoTokenV4 getCurrentCryptoToken() throws SignServerException;
+    ICryptoTokenV4 getCurrentCryptoToken(final IServices services) throws SignServerException;
 }
