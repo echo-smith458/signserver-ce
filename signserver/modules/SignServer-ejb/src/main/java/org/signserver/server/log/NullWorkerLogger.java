@@ -23,7 +23,7 @@ import org.signserver.server.SignServerContext;
  * @author Markus Kilås
  * @version $Id$
  */
-public class NullWorkerLogger implements IWorkerLogger {
+public class NullWorkerLogger extends BaseWorkerLogger implements IWorkerLogger {
 
     @Override
     public void init(final int workerId, final WorkerConfig config, final SignServerContext context) {}
