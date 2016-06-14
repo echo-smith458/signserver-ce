@@ -12,9 +12,8 @@
  *************************************************************************/
 package org.signserver.server.archive;
 
-import java.util.LinkedList;
-import java.util.List;
-import org.signserver.server.IServices;
+
+import org.signserver.server.BaseComponent;
 
 /**
  * Abstract base implementation of an archiver.
@@ -23,27 +22,5 @@ import org.signserver.server.IServices;
  * @author Marcus Lundblad
  * @version $Id$
  */
-public abstract class BaseArchiver implements Archiver {
-    
-    private final List<String> fatalErrors = new LinkedList<>();
-    
-    /**
-     * Gets fatal errors for the archiver instance.
-     *
-     * @return A list a fatal errors
-     */
-    @Override
-    public List<String> getFatalErrors() {
-        return fatalErrors;
-    }
-    
-    
-    /**
-     * Register a fatal error for the archiver instance.
-     * 
-     * @param error 
-     */
-    protected void addFatalError(final String error) {
-        fatalErrors.add(error);
-    } 
+public abstract class BaseArchiver extends BaseComponent implements Archiver {
 }
