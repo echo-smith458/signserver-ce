@@ -12,9 +12,7 @@
  *************************************************************************/
 package org.signserver.module.cmssigner;
 
-import java.security.cert.Certificate;
-import java.util.List;
-import org.signserver.common.CryptoTokenOfflineException;
+import org.signserver.server.IServices;
 import org.signserver.server.cryptotokens.ICryptoTokenV4;
 import org.signserver.test.utils.mock.MockedCryptoToken;
 
@@ -30,7 +28,7 @@ public class MockedPlainSigner extends PlainSigner {
         this.mockedToken = mockedToken;
     }
     
-    @Override
+    /*@Override
     public Certificate getSigningCertificate() throws CryptoTokenOfflineException {
         return mockedToken.getCertificate(ICryptoTokenV4.PURPOSE_SIGN);
     }
@@ -38,10 +36,10 @@ public class MockedPlainSigner extends PlainSigner {
     @Override
     public List<Certificate> getSigningCertificateChain() throws CryptoTokenOfflineException {
         return mockedToken.getCertificateChain(ICryptoTokenV4.PURPOSE_SIGN);
-    }
+    }*/
 
     @Override
-    public ICryptoToken getCryptoToken(services) {
+    public ICryptoTokenV4 getCryptoToken(IServices services) {
         return mockedToken;
     }
 }
