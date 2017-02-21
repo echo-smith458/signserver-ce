@@ -12,6 +12,7 @@
  *************************************************************************/
 package org.signserver.admin.gui;
 
+import org.signserver.admin.common.admingui.QueryColumn;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
