@@ -56,7 +56,7 @@
                         <h:dataTable id="table1" value="#{bulkBean.workers}" var="item" class="dss1" headerClass="dss1" footerClass="dss1" columnClasses="dss1 centered,dss1,dss1,dss1" rowClasses="dss1,dss1_odd">
                             <h:column>
                                 <f:facet name="header">
-                                    <h:selectBooleanCheckbox class="jsHidden" onclick="toggleCheckboxes(this, document.getElementsByClassName('allSelectable'))"/>
+                                    <h:selectBooleanCheckbox class="jsHidden" value="true" onclick="toggleCheckboxes(this, document.getElementsByClassName('allSelectable'))"/>
                                 </f:facet>
                                 <h:selectBooleanCheckbox value="#{bulkBean.selectedIds[item.id]}" disabled="#{!item.existing}" class="allSelectable"/>
                             </h:column>
