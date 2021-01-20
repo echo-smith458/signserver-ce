@@ -14,13 +14,10 @@
         <skipTests>true</skipTests>
         <appserver.conf.folder>jboss7</appserver.conf.folder>
         <appserver.home>/opt/wildfly-14.0.1.Final-signserver</appserver.home>
+        <!-- WSDL v.3.1 -->
+        <wsdl_resource>${basedir}/src/main/resources/org/signserver/test/signserverws/v31/signserverws.wsdl</wsdl_resource>
     </properties>
     <dependencies>
-        <dependency>
-            <groupId>com.fasterxml.jackson.module</groupId>
-            <artifactId>jackson-module-jaxb-annotations</artifactId>
-            <version>2.11.0</version>
-        </dependency>
         <dependency>
             <groupId>org.ejbca.cesecore</groupId>
             <artifactId>cesecore-common</artifactId>
@@ -50,26 +47,10 @@
                         </goals>
                         <configuration>
                             <wsdlFiles>
-                                <wsdlFile>${basedir}/xml-resources/web-service-references/SignServerWSService/wsdl/SignServerWSService.wsdl</wsdlFile>
+                                <wsdlFile>${wsdl_resource}</wsdlFile>
                             </wsdlFiles>
                             <packageName>org.signserver.test.signserverws.signserverws.v31</packageName>
-                            <wsdlLocation>http://localhost:8080/signserver/SignServerWSService/SignServerWS?wsdl" uri="SignServerWS/wsdl/localhost_8080/signserver/SignServerWSService/SignServerWS.wsdl</wsdlLocation>
                             <staleFile>${project.build.directory}/jaxws/stale/SignServerWS.stale</staleFile>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>wsimport-generate-SignServerWSv33</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>wsimport</goal>
-                        </goals>
-                        <configuration>
-                            <wsdlFiles>
-                                <wsdlFile>${basedir}/xml-resources/web-service-references/SignServerWSService/wsdl.v33/SignServerWSService.wsdl</wsdlFile>
-                            </wsdlFiles>
-                            <packageName>org.signserver.test.signserverws.signserverws.v33</packageName>
-                            <wsdlLocation>http://localhost:8080/signserver/SignServerWSService/SignServerWS?wsdl" uri="SignServerWS/wsdl/localhost_8080/signserver/SignServerWSService/SignServerWS.wsdl</wsdlLocation>
-                            <staleFile>${project.build.directory}/jaxws/stale/SignServerWSv33.stale</staleFile>
                         </configuration>
                     </execution>
                 </executions>
