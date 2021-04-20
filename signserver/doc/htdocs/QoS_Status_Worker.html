@@ -110,7 +110,7 @@
                     <a href="../"><img src="projectlogo.png"></a>
                 </h1>
                 <div class="ht-version">
-                    <p>Version: 5.6.0</p>
+                    <p>Version: 5.6.1</p>
                 </div>
             </header>
 
@@ -1406,6 +1406,10 @@
 
             <ul class="nav ht-pages-nav-sub">
                                         <li class="leaf">
+        <a class="ht-nav-page-link" href="SignServer_5.6.1_Release_Notes.html">SignServer 5.6.1 Release Notes</a>
+
+            </li>
+                                        <li class="leaf">
         <a class="ht-nav-page-link" href="SignServer_5.6_Release_Notes.html">SignServer 5.6 Release Notes</a>
 
             </li>
@@ -1492,18 +1496,22 @@
                                                                                                          <li class="shortcut"><a href="SignServer_Workers.html">SignServer Workers</a></li>
                                                                                      <li><a href="SignServer_Signers.html">SignServer Signers</a></li>
                                                             </ul>
-</div>            <h1 id="src-102926334"> <span>QoS Status Worker</span></h1>
+</div>            <h1 id="src-113779315"> <span>QoS Status Worker</span></h1>
         </header>
 
         <div id="main-content" class="wiki-content sp-grid-section" data-index-for-search="true">
 
     <p  >    <span style="color: #000000;">
+    </span>
+    </p>
+    <p  ><span class="status blue ">ENTERPRISE</span> This is a SignServer Enterprise feature.    </p>
+    <p  >    <span style="color: #000000;">
 The QoS status worker has the fully qualified class name: <strong class=" ">org.signserver.server.signers.QoSStatusWorker</strong>    </span>
     </p>
-    <div class="section section-1" id="src-102926334_id-.QoSStatusWorkerv5.6.0-Overview">
+    <div class="section section-1" id="src-113779315_id-.QoSStatusWorkerv5.6.1-Overview">
         <h1 class="heading "><span>Overview</span></h1>
     <p  >    <span style="color: #000000;">
-The OoS status worker provides status of the QoS prioritization web filter (when enabled). The worker is used for setting up Request Prioritization, allowing you to assign different priority levels to different signing requests, in a SignServer system with multiple workers configured to serve different types of signing requests. For more information, see <a   href="Setting_up_Request_Prioritization.html">Setting up Request Prioritization</a>.<br/>    </span>
+The QoS status worker provides status of the QoS prioritization web filter (when enabled). The worker is used for setting up Request Prioritization, allowing you to assign different priority levels to different signing requests, in a SignServer system with multiple workers configured to serve different types of signing requests. For more information, see <a   href="Setting_up_Request_Prioritization.html">Setting up Request Prioritization</a>.<br/>    </span>
     </p>
     <p  >    <span style="color: #000000;">
 This worker produces text output in new-line separated key-value format with status information from the web filter.    </span>
@@ -1512,7 +1520,7 @@ This worker produces text output in new-line separated key-value format with sta
 Currently, the request data is ignored. It is recommended to send a request with an empty body as additional behaviors could be introduced in the future.    </span>
     </p>
     </div>
-    <div class="section section-1" id="src-102926334_safe-id-aWQtLlFvU1N0YXR1c1dvcmtlcnY1LjYuMC1PdXRwdXRLZXkvVmFsdWVQYWlycw">
+    <div class="section section-1" id="src-113779315_safe-id-aWQtLlFvU1N0YXR1c1dvcmtlcnY1LjYuMS1PdXRwdXRLZXkvVmFsdWVQYWlycw">
         <h1 class="heading "><span>Output Key/Value Pairs</span></h1>
     <div  class="tablewrap">
         <table class="relative-table wrapped confluenceTable">
@@ -1623,7 +1631,7 @@ Number of permits that are available at this moment in the semaphore guarding th
 The worker also presents filter status in the worker status output.    </span>
     </p>
     </div>
-    <div class="section section-1" id="src-102926334_id-.QoSStatusWorkerv5.6.0-StatusEntries">
+    <div class="section section-1" id="src-113779315_id-.QoSStatusWorkerv5.6.1-StatusEntries">
         <h1 class="heading "><span>Status Entries</span></h1>
     <p  >    <span style="color: #000000;">
 The following lists the provided status entries.    </span>
