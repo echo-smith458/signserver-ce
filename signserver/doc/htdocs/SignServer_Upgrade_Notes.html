@@ -110,7 +110,7 @@
                     <a href="../"><img src="projectlogo.png"></a>
                 </h1>
                 <div class="ht-version">
-                    <p>Version: 5.9.1</p>
+                    <p>Version: 5.10.0</p>
                 </div>
             </header>
 
@@ -1606,6 +1606,10 @@
 
             <ul class="nav ht-pages-nav-sub">
                                         <li class="leaf">
+        <a class="ht-nav-page-link" href="SignServer_5.10_Release_Notes.html">SignServer 5.10 Release Notes</a>
+
+            </li>
+                                        <li class="leaf">
         <a class="ht-nav-page-link" href="SignServer_5.9.1_Release_Notes.html">SignServer 5.9.1 Release Notes</a>
 
             </li>
@@ -1850,7 +1854,7 @@ Time-stamp requests with a structure not matching RFC#3161 are now being rejecte
 The logging framework has been updated from version 1 to the latest version 2. In order to still support the current configuration files for most CLI and standalone applications, those are running with a compatibility bridge and system property <tt class=" ">log4j1.compatibility=true</tt> set. This means that the current configuration (in most cases conf/log4j.properties) should still be working. However, if the user has modified this and added a more advanced configuration it might not be supported in version 2.    </span>
     </p>
     <p  >    <span style="color: #000000;">
-The TimeMonitor application is an example where we had to change to version 2 configuration. For that reason, the TimeMonitor application is not running with the compatibility flag and instead of using the timemonitor-log4j.properties a new timemonitor-log4j2.properties file is used.     <img  class="emoticon emoticon-warning" src="images/s/dni64h/8703/189cb2l/_/images/icons/emoticons/warning.svg" alt="images/s/dni64h/8703/189cb2l/_/images/icons/emoticons/warning.svg"   />
+The TimeMonitor application is an example where we had to change to version 2 configuration. For that reason, the TimeMonitor application is not running with the compatibility flag and instead of using the timemonitor-log4j.properties a new timemonitor-log4j2.properties file is used.     <img  class="emoticon emoticon-warning" src="images/s/-2y7bau/8703/189cb2l/_/images/icons/emoticons/warning.svg" alt="images/s/-2y7bau/8703/189cb2l/_/images/icons/emoticons/warning.svg"   />
  Note that any custom modifications in the old timemonitor-log4j.properties file needs to be manually migrated to the new timemonitor-log4j2.properties file in order to be kept.<br/>    </span>
     </p>
     </div>
@@ -1995,7 +1999,7 @@ No database changes required.    </span>
     <p  >No database changes required.    </p>
     <div class="section section-3" id="src-143733413_id-.SignServerUpgradeNotesv5.9.1-SignServer4.2.0Notice">
         <h3 class="heading "><span>SignServer 4.2.0 Notice</span></h3>
-    <p  >The security audit logger (configured in databaseprotection.properties) is now case sensitive when it comes to the key aliases. Make sure your keys are pointed out with the right name. Specifically, if the default sample keystore with alias 'dbstorekey' was used it should now be changed to 'dbStoreKey' as that is the correct name in the keystore.    </p>
+    <p  >The security audit logger (configured in databaseprotection.properties) is now case sensitive when it comes to the key aliases. Make sure your keys are pointed out with the right name. Specifically, if the default sample keystore with alias &#39;dbstorekey&#39; was used it should now be changed to &#39;dbStoreKey&#39; as that is the correct name in the keystore.    </p>
     </div>
     </div>
     <div class="section section-2" id="src-143733413_id-.SignServerUpgradeNotesv5.9.1-SignServer4.0.xtoSignServer4.1.x">
@@ -2043,7 +2047,7 @@ No database changes required.    </span>
     </div>
     <div class="section section-3" id="src-143733413_id-.SignServerUpgradeNotesv5.9.1-SignServer4.0.0Notice">
         <h3 class="heading "><span>SignServer 4.0.0 Notice </span></h3>
-<ul class="alternate "><li class=" ">    <p  >The way to specify a worker's implementation class name in properties form has changed. Previously it was specified as: <tt class=" ">GLOB.WORKER4711.CLASSPATH=org.signserver.module.pdfsigner.PDFSigner</tt> but should now be specified as a worker property: <tt class=" ">WORKER4711.IMPLEMENTATION_CLASS=org.signserver.module.pdfsigner.PDFSigner</tt>. Exported configurations might have to be adapted. SignServer will try to upgrade existing configurations during startup.    </p>
+<ul class="alternate "><li class=" ">    <p  >The way to specify a worker&#39;s implementation class name in properties form has changed. Previously it was specified as: <tt class=" ">GLOB.WORKER4711.CLASSPATH=org.signserver.module.pdfsigner.PDFSigner</tt> but should now be specified as a worker property: <tt class=" ">WORKER4711.IMPLEMENTATION_CLASS=org.signserver.module.pdfsigner.PDFSigner</tt>. Exported configurations might have to be adapted. SignServer will try to upgrade existing configurations during startup.    </p>
 </li><li class=" ">    <p  >Each worker configuration should now contain a worker property TYPE, specifying the type of worker such as UNKNOWN, PROCESSABLE, TIMED_SERVICE, SPECIAL or CRYPTO_WORKER. Existing workers will get this worker property populated during the startup.    </p>
 </li><li class=" ">    <p  >Previously deprecated crypto token implementations has been removed: SoftCryptoToken, HardCodedCryptoToken, OldPKCS11CryptoToken, and PrimeCardHSMCryptoToken.<br/>For SoftCryptoToken and HardCodedCryptoToken, used for demonstration purposes, use KeystoreCryptoToken with the supplied sample configuration.<br/>For OldPKCS11CryptoToken, configurations should be upgraded to use PKCS11CryptoToken.    </p>
 </li><li class=" ">    <p  >The TimeStampSigner now generates RFC 5816-compliant time stamps with the ESSCertIDv2 attribute. To get the old behavior, specify SHA1 as the certificate digest algorithm, using the new CERTIFICATE_DIGEST_ALGORITHM worker property.    </p>
