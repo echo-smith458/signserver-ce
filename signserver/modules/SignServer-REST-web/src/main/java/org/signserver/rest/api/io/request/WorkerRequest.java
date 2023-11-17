@@ -17,6 +17,7 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import java.util.Map;
 
 /**
+ * Represents a worker request for REST.
  * @author Nima Saboonchi
  */
 @Schema(
